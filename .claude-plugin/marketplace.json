@@ -9,6 +9,12 @@
       "description": "Claude runs rook against the agent it is building: live verdict pane, re-test prompts after agent edits, failures fed back as fix context, status line score, /rook commands and a production-target guard.",
       "category": "testing",
       "source": "./plugins/rook"
+    },
+    {
+      "name": "rook-skills",
+      "description": "Skills only: Claude tests the AI agent you build with the Rook CLI, announces credit spend first and asks before steps with real effects. No hooks, no MCP server, no code.",
+      "category": "testing",
+      "source": "./plugins/rook-skills"
     }
   ]
 }

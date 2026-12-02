@@ -105,6 +105,10 @@ Restart Claude Code once so the plugin loads.
 
 **Installed it before 19 Nov 2026?** This repository was `LambdaTest/rook-claude-plugin` until then. Your install keeps working and updating under its original marketplace name, so type `rook@rook-claude-plugin` where these docs say `rook@rook-plugin`. `/plugin marketplace list` shows which name you have.
 
+### Skills only (Claude's plugin directory)
+
+`plugins/rook-skills` is the same Rook guidance as one skill, with no pane, hooks or code. It is the edition submitted to Claude's plugin directory, which accepts mods only from Verified organizations, and it works anywhere Claude loads skills. Install it with `/plugin install rook-skills --marketplace LambdaTest/rook-plugin`. Its skill is a copy of `codex/rook/skills/rook`; update both together.
+
 ### From a clone
 
 ```bash

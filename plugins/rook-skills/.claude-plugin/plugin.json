@@ -1,0 +1,25 @@
+{
+  "name": "rook-skills",
+  "version": "0.1.0",
+  "description": "Rook by TestMu AI: test, evaluate, red-team or regression-check an AI agent you own with the Rook CLI, and read saved Rook results. Claude runs Rook, announces credit spend first and asks before steps with real effects. Skills only: no hooks, no MCP server, no code.",
+  "author": {
+    "name": "TestMu AI",
+    "url": "https://www.testmuai.com"
+  },
+  "homepage": "https://github.com/LambdaTest/rook-plugin",
+  "repository": "https://github.com/LambdaTest/rook-plugin",
+  "documentationUrl": "https://www.testmuai.com/support/docs/agent-assurance-overview/",
+  "privacyPolicyUrl": "https://www.testmuai.com/legal/privacy/",
+  "termsOfServiceUrl": "https://www.testmuai.com/legal/terms-of-service/",
+  "supportUrl": "https://github.com/LambdaTest/rook-plugin/issues",
+  "license": "Apache-2.0",
+  "keywords": [
+    "rook",
+    "testmu-ai",
+    "agent-testing",
+    "agent-assurance",
+    "evals",
+    "red-team",
+    "regression-testing"
+  ]
+}
