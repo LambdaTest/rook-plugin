@@ -105,6 +105,10 @@ Restart Claude Code once so the plugin loads.
 
 **Installed it before 19 Nov 2026?** This repository was `LambdaTest/rook-claude-plugin` until then. Your install keeps working and updating under its original marketplace name, so type `rook@rook-claude-plugin` where these docs say `rook@rook-plugin`. `/plugin marketplace list` shows which name you have.
 
+### Skills only (Claude's plugin directory)
+
+`plugins/rook-skills` is the same Rook guidance as one skill, with no pane, hooks or code. It is the edition submitted to Claude's plugin directory, which accepts mods only from Verified organizations, and it works anywhere Claude loads skills. Install it with `/plugin install rook-skills --marketplace LambdaTest/rook-plugin`. Its skill is the same copy as the Codex plugin's, and `scripts/sync-codex-skill.sh` updates both. If you installed the skill with `npx @testmuai/rook-skill`, keep one copy: `npx @testmuai/rook-skill uninstall --agent claude-code` removes the standalone one.
+
 ### From a clone
 
 ```bash
@@ -193,9 +197,9 @@ claude plugin test .       # logic, pane and bar on terminal and desktop, tools,
 
 See [`plugins/rook/README.md`](plugins/rook/README.md) for how the plugin reads rook's files and what the production guard checks.
 
-**Where changes go.** Open pull requests against [`LambdaTest/rook-plugin`](https://github.com/LambdaTest/rook-plugin). Merging to `main` publishes both plugins, and `main` needs one approving review. Raise `version` in `plugins/rook/.claude-plugin/plugin.json` with every change users should get: Claude Code caches the plugin by version, so a change merged without a bump never reaches existing installs.
+**Where changes go.** Open pull requests against [`LambdaTest/rook-plugin`](https://github.com/LambdaTest/rook-plugin). Merging to `main` publishes every plugin here, and `main` needs one approving review. Raise `version` in the changed plugin's manifest (`plugins/rook/.claude-plugin/plugin.json`, `plugins/rook-skills/.claude-plugin/plugin.json` or `codex/rook/.codex-plugin/plugin.json`) with every change users should get: Claude Code and Codex cache plugins by version, so a change merged without a bump never reaches existing installs.
 
-The Codex plugin's skill is a copy of `skill-installer/skills/` in [`LambdaTest/rook`](https://github.com/LambdaTest/rook); [`codex/skill-source.txt`](codex/skill-source.txt) records the commit. Refresh it with `scripts/sync-codex-skill.sh [ref]` (default `main`), check it with `scripts/sync-codex-skill.sh --check [ref]`, and raise `version` in `codex/rook/.codex-plugin/plugin.json` when it changes: Codex also caches installed plugins by version.
+The skill in the Codex plugin and in `plugins/rook-skills` is a copy of `skill-installer/skills/` in [`LambdaTest/rook`](https://github.com/LambdaTest/rook); [`codex/skill-source.txt`](codex/skill-source.txt) records the commit. Refresh both copies with `scripts/sync-codex-skill.sh [ref]` (default `main`), check them with `scripts/sync-codex-skill.sh --check [ref]`, and when the skill changes raise `version` in both `codex/rook/.codex-plugin/plugin.json` and `plugins/rook-skills/.claude-plugin/plugin.json`. Fix the skill's text upstream, not in these copies.
 
 ## License
 

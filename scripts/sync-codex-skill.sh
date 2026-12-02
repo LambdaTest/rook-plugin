@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
-# Copy the rook skill from LambdaTest/rook into the Codex plugin.
+# Copy the rook skill from LambdaTest/rook into the Codex plugin and the
+# skills-only Claude plugin.
 #
-#   scripts/sync-codex-skill.sh [REF]          update codex/rook/skills/rook from REF
-#   scripts/sync-codex-skill.sh --check [REF]  exit 1 if the copy differs from REF
+#   scripts/sync-codex-skill.sh [REF]          update both copies from REF
+#   scripts/sync-codex-skill.sh --check [REF]  exit 1 if either copy differs from REF
 #
 # REF is a branch, tag or commit of LambdaTest/rook (default: main). The skill's
-# canonical copy is skill-installer/skills/ there; this plugin carries it unchanged
-# and records the source commit in codex/skill-source.txt.
+# canonical copy is skill-installer/skills/ there; codex/rook/skills/rook and
+# plugins/rook-skills/skills/rook carry it unchanged, and codex/skill-source.txt
+# records the source commit.
 set -euo pipefail
 
 repo_url="${ROOK_SKILL_REPO:-https://github.com/LambdaTest/rook.git}"
 src_path="skill-installer/skills"
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-dest="$root/codex/rook/skills/rook"
+dests=(codex/rook/skills/rook plugins/rook-skills/skills/rook)
 record="$root/codex/skill-source.txt"
 
 check=0
@@ -38,20 +40,26 @@ if [[ ! -f "$tmp/$src_path/SKILL.md" ]]; then
 fi
 
 if [[ "$check" == 1 ]]; then
-  if diff -r "$tmp/$src_path" "$dest" >/dev/null; then
-    echo "codex/rook/skills/rook matches LambdaTest/rook $sha"
-    exit 0
-  fi
-  echo "codex/rook/skills/rook differs from LambdaTest/rook $sha; run scripts/sync-codex-skill.sh $ref" >&2
-  diff -r "$tmp/$src_path" "$dest" >&2 || true
-  exit 1
+  status=0
+  for d in "${dests[@]}"; do
+    if diff -r "$tmp/$src_path" "$root/$d" >/dev/null; then
+      echo "$d matches LambdaTest/rook $sha"
+    else
+      echo "$d differs from LambdaTest/rook $sha; run scripts/sync-codex-skill.sh $ref" >&2
+      diff -r "$tmp/$src_path" "$root/$d" >&2 || true
+      status=1
+    fi
+  done
+  exit "$status"
 fi
 
-if [[ -d "$dest" ]]; then
-  rm -r -- "$dest"
-fi
-mkdir -p "$dest"
-cp -R "$tmp/$src_path/." "$dest/"
+for d in "${dests[@]}"; do
+  if [[ -d "$root/$d" ]]; then
+    rm -r -- "${root:?}/$d"
+  fi
+  mkdir -p "$root/$d"
+  cp -R "$tmp/$src_path/." "$root/$d/"
+done
 printf 'LambdaTest/rook %s %s/\n' "$sha" "$src_path" >"$record"
-echo "copied $src_path from LambdaTest/rook $sha"
-echo "raise version in codex/rook/.codex-plugin/plugin.json if the skill changed"
+echo "copied $src_path from LambdaTest/rook $sha to ${dests[*]}"
+echo "if the skill changed, raise version in codex/rook/.codex-plugin/plugin.json and plugins/rook-skills/.claude-plugin/plugin.json"
