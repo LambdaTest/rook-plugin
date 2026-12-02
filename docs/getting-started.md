@@ -5,9 +5,9 @@ This guide covers the two situations you will be in:
 - **[Case A: a repository with no rook tests yet](#case-a-a-repository-with-no-rook-tests-yet)**: no `.testmuai/rook/` folder. You set rook up from inside Claude Code.
 - **[Case B: a repository that already has rook tests](#case-b-a-repository-that-already-has-rook-tests)**: `.testmuai/rook/` already holds scenarios and runs, made by you, a teammate or CI.
 
-[![Walkthrough video: every stage in one Claude Code session](media/walkthrough-poster.png)](media/rook-plugin-walkthrough.mp4)
+https://github.com/user-attachments/assets/5dfdff58-16e6-49d5-b13c-fbf366637850
 
-*[Watch the setup walkthrough](media/rook-plugin-walkthrough.mp4) (Case A, from an empty repository to a fix), [v0.2 in 4 minutes](media/rook-plugin-v2-walkthrough.mp4), and [v0.3 in 6 minutes](media/rook-plugin-v3-walkthrough.mp4) (the side pane for QEs and developers: every case, live) (Case B: the tabs, a confirmed run, the verdict card, the re-test bar, Cancel, budget and CI).*
+*[Watch the setup walkthrough](https://github.com/user-attachments/assets/5dfdff58-16e6-49d5-b13c-fbf366637850) (Case A, from an empty repository to a fix), [v0.2 in 4 minutes](https://github.com/user-attachments/assets/efc817ea-4113-499f-89d2-2e4d96272310), and [v0.3 in 6 minutes](https://github.com/user-attachments/assets/2fc57cf8-2097-4c9e-92e6-97c4603727f9) (the side pane for QEs and developers: every case, live) (Case B: the tabs, a confirmed run, the verdict card, the re-test bar, Cancel, budget and CI).*
 
 ## Before either case
 
