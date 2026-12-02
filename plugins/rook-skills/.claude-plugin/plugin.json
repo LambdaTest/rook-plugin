@@ -11,7 +11,7 @@
   "documentationUrl": "https://www.testmuai.com/support/docs/agent-assurance-overview/",
   "privacyPolicyUrl": "https://www.testmuai.com/legal/privacy/",
   "termsOfServiceUrl": "https://www.testmuai.com/legal/terms-of-service/",
-  "supportUrl": "https://github.com/LambdaTest/rook-plugin/issues",
+  "supportUrl": "https://github.com/LambdaTest/rook/issues",
   "license": "Apache-2.0",
   "keywords": [
     "rook",
