@@ -4,7 +4,7 @@
 
 A Claude Code mod for [rook](https://github.com/LambdaTest/rook), TestMu AI's agent-assurance CLI. It puts rook's verdicts where your agent is being written. Claude can run the scenarios, read rook's evidence and fix what failed, and you watch it happen in a live pane.
 
-> **New here?** Watch [v0.3 in 6 minutes](../../docs/media/rook-plugin-v3-walkthrough.mp4), [v0.2 in 4 minutes](../../docs/media/rook-plugin-v2-walkthrough.mp4) and the [setup walkthrough](../../docs/media/rook-plugin-walkthrough.mp4) and read [Getting started](../../docs/getting-started.md): one path for a repository with no rook tests, one for a repository that has them.
+> **New here?** Watch [v0.3 in 6 minutes](https://github.com/user-attachments/assets/2fc57cf8-2097-4c9e-92e6-97c4603727f9), [v0.2 in 4 minutes](https://github.com/user-attachments/assets/efc817ea-4113-499f-89d2-2e4d96272310) and the [setup walkthrough](https://github.com/user-attachments/assets/5dfdff58-16e6-49d5-b13c-fbf366637850) and read [Getting started](../../docs/getting-started.md): one path for a repository with no rook tests, one for a repository that has them.
 
 > Status: early access, like Claude Code's function-hooks API it is built on. Requires Claude Code 2.1.288 or newer and the rook CLI on `PATH` (`npm install -g @testmuai/rook`, or `brew install lambdatest/rook/rook` on macOS and Linux).
 
