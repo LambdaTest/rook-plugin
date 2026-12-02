@@ -228,7 +228,7 @@ export const BAND: RenderInput<'AbovePrompt'> = {
   surface: 'terminal',
   requestId: 'band',
   viewport: { columns: 180, rows: 48, isFullscreen: true },
-  props: { hasSurvey: false, isWorking: false, maxRows: 6, bodyColumns: 120, scroll: { offset: 0, bodyRows: 5 }, view: {} },
+  props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 6, bodyColumns: 120, scroll: { offset: 0, bodyRows: 5 }, view: {} },
 }
 
 export const command = (args = '', kind: 'composer' | 'plugin' = 'composer') => ({
