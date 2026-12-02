@@ -28,7 +28,7 @@ If you installed the skill with `npx @testmuai/rook-skill`, Claude Code loads tw
 - **Credits.** Claude says it is about to spend credits before `rook explore`, `generate`, `run`, `profile add` or `profile fix`, `ask`, and `run` or `report` with `--rca`. Paid root-cause analysis runs only with your authorization.
 - **Real effects.** Before `profile add`, `profile fix`, `profile test` or `run`, Claude checks the agent's `agent.yaml` for calls marked `write: true`. Those steps call your real agent, and Rook cannot undo what it does. Claude uses a staging target and asks for your authorization first.
 - **Plans.** If your plan does not cover a step, Rook refuses it and nothing is charged. Claude tells you what the plan does not include and never passes on a billing, upgrade or trial link.
-- **Secrets.** Profiles hold `${VAR}` references, and the values are stored on your machine with `rook env set`. A value Claude puts in a command appears in the chat, so set real secrets yourself with `rook env set` in your own terminal. `rook env show` prints a stored value in full.
+- **Secrets.** Profiles hold `${VAR}` references, and the values are stored on your machine with `rook env set`. Claude imports secrets from a `.env` or `.json` file you already have (`rook env set --from`) or asks you to run `rook env set` in your own terminal, so secret values stay off its command lines and out of the chat. It does not run `rook env show`, which prints a stored value in full.
 - **Installing.** If Rook is missing, Claude points you to the [Rook install guide](https://github.com/LambdaTest/rook#install). It does not install or update Rook without your authorization.
 
 ## What it runs
@@ -45,7 +45,7 @@ Claude runs these through its own Bash tool, so Claude Code asks for your permis
 | `rook sync`, `rook run`, `rook report --rca` | You ask to run scenarios or explain failures, after a credit notice | Scenarios, your agent's replies and the evidence, to TestMu AI's Rook service; a run also calls your real agent |
 | `rook scenarios exclude`, `include` or `delete` | You ask to curate scenarios. `delete` is permanent | Nothing until the next `sync` |
 | `rook mcp add`, `rook mcp approve` | Your agent's tools come from an MCP server | Nothing; `add` writes Rook's MCP config, and `approve` lets Rook start a server found in your repository when a scenario needs it |
-| `rook env set`, `env list`, `env show`, `env rm` | Storing variables a profile needs | No values; they are stored in `~/.testmuai/rook/` on your machine |
+| `rook env set`, `env list`, `env rm` | Storing variables a profile needs; secrets come from a file (`--from`) or from you | No values; they are stored in `~/.testmuai/rook/` on your machine |
 | `rook export logs` | You ask for a bug report | Nothing; it writes a bundle of Rook's session logs where you choose |
 | `rook update` | Only with your authorization, when Rook says the installed CLI is too old | Downloads and installs a newer Rook CLI |
 | Your agent, through its profile (an HTTP call or a command) | During `profile add`, `profile fix`, `profile test` and `run` | Whatever your agent itself sends |
