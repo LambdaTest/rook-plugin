@@ -1,1 +1,1 @@
-LambdaTest/rook 3ece336df59525057723c81092bafd055e5aff7f skill-installer/skills/
+LambdaTest/rook 8b752279b9c08f5d28571236c080b2e6ba04e3a9 skill-installer/skills/
