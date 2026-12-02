@@ -50,7 +50,7 @@ Claude runs these through its own Bash tool, so Claude Code asks for your permis
 | `rook update` | Only with your authorization, when Rook says the installed CLI is too old | Downloads and installs a newer Rook CLI |
 | Your agent, through its profile (an HTTP call or a command) | During `profile add`, `profile fix`, `profile test` and `run` | Whatever your agent itself sends |
 
-`--allow` rules grant Rook's own tool calls (for example reading your code or running `npm test`) one at a time. Claude uses `--yes` only within the scope you authorized.
+Rook asks before each tool call it makes, such as reading your code or running `npm test`. Run by Claude it cannot ask, so it refuses the call and names the exact `--allow` rule that would cover it. Claude shows you that rule and passes it only after you approve it. Claude never passes `--yes`, which would approve every tool call, and never grants a wildcard on a program that can run others, such as a shell, an interpreter, a package runner, `git` or `make`.
 
 ## What it sends, and where
 

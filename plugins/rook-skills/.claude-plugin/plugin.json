@@ -1,6 +1,6 @@
 {
   "name": "rook-skills",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Rook by TestMu AI: test, evaluate, red-team or regression-check an AI agent you own with the Rook CLI, and read saved Rook results. Claude runs Rook, announces credit spend first and asks before steps with real effects. Skills only: no hooks, no MCP server, no code.",
   "author": {
     "name": "TestMu AI",
