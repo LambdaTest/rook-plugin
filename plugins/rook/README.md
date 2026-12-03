@@ -140,4 +140,4 @@ claude plugin test .       # logic, pane and band on terminal and desktop, tools
 
 The YAML reader handles the subset rook writes. It was checked against 3,949 real rook files and matched PyYAML on all of them, apart from trailing whitespace inside long descriptions. Its run totals were also checked against `rook report --json` on 52 real runs, with no mismatches.
 
-Apache-2.0, like rook.
+This plugin is licensed under Apache-2.0. The rook CLI it reads and drives is proprietary and governed by the TestMu AI Terms of Service: https://www.testmuai.com/legal/terms-of-service/
