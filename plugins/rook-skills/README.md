@@ -89,4 +89,4 @@ Issues: https://github.com/LambdaTest/rook/issues (bug reports and verdict dispu
 
 ## License
 
-Apache-2.0. See `LICENSE`.
+This plugin and its skills are licensed under Apache-2.0. See `LICENSE`. The rook CLI they drive is proprietary and governed by the TestMu AI Terms of Service: https://www.testmuai.com/legal/terms-of-service/

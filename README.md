@@ -203,4 +203,6 @@ The skill in the Codex plugin and in `plugins/rook-skills` is a copy of `skill-i
 
 ## License
 
-Apache-2.0, like rook. rook and TestMu AI are trademarks of their owners; these plugins are independent integrations.
+These plugins and their skills are licensed under Apache-2.0 (see `LICENSE`). The rook CLI they drive is proprietary and governed by the TestMu AI Terms of Service: https://www.testmuai.com/legal/terms-of-service/
+
+rook and TestMu AI are trademarks of their owners; these plugins are independent integrations.
