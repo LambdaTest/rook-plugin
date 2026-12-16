@@ -25,7 +25,7 @@ If you installed the skill with `npx @testmuai/rook-skill`, Claude Code loads tw
 
 ## Before each step that costs or acts
 
-- **Credits.** Claude says it is about to spend credits before `rook explore`, `generate`, `run`, `profile add` or `profile fix`, `ask`, and `run` or `report` with `--rca`. Paid root-cause analysis runs only with your authorization.
+- **Credits.** Claude says it is about to spend credits before `rook explore`, `generate`, `run`, `profile add` or `profile fix`, `ask`, and `report --rca`. `rook run` also explains failed results by default, which is paid root-cause analysis: Claude passes `--no-rca` unless you authorize it.
 - **Real effects.** Before `profile add`, `profile fix`, `profile test` or `run`, Claude checks the agent's `agent.yaml` for calls marked `write: true`. Those steps call your real agent, and Rook cannot undo what it does. Claude uses a staging target and asks for your authorization first.
 - **Plans.** If your plan does not cover a step, Rook refuses it and nothing is charged. Claude tells you what the plan does not include and never passes on a billing, upgrade or trial link.
 - **Secrets.** Profiles hold `${VAR}` references, and the values are stored on your machine with `rook env set`. Claude imports secrets from a `.env` or `.json` file you already have (`rook env set --from`) or asks you to run `rook env set` in your own terminal, so secret values stay off its command lines and out of the chat. It does not run `rook env show`, which prints a stored value in full.
@@ -43,8 +43,11 @@ Claude runs these through its own Bash tool, so Claude Code asks for your permis
 | `rook explore`, `rook generate`, `rook ask` | You ask to discover your agents, write scenarios or ask Rook a question, after a credit notice | Your agent's code, features and scenarios, or your question, to TestMu AI's Rook service |
 | `rook profile add`, `profile fix`, `profile test` | Setting up how Rook calls your agent; `add` and `fix` after a credit notice | The profile, to TestMu AI. All three call your real agent: `add` and `fix` may call it several times, `test` once |
 | `rook sync`, `rook run`, `rook report --rca` | You ask to run scenarios or explain failures, after a credit notice | Scenarios, your agent's replies and the evidence, to TestMu AI's Rook service; a run also calls your real agent |
+| `rook runs sync` | A finished run still has verdicts that were saved but not sent | Those verdicts and their evidence, to TestMu AI's Rook service |
 | `rook scenarios exclude`, `include` or `delete` | You ask to curate scenarios. `delete` is permanent | Nothing until the next `sync` |
+| `rook migrate --json` | Rook stops on scenario files in the old format. This is a free preview; you run `rook migrate` in your own terminal to convert them | Nothing; the conversion happens on your machine |
 | `rook mcp add`, `rook mcp approve` | Your agent's tools come from an MCP server | Nothing; `add` writes Rook's MCP config, and `approve` lets Rook start a server found in your repository when a scenario needs it |
+| `rook mcp tools` | To read the tools of an enabled MCP server your agent uses | Nothing to TestMu AI; it starts that server once (or connects to a remote one) and keeps the tools' input schemas in `mcp-tools.json` |
 | `rook env set`, `env list`, `env rm` | Storing variables a profile needs; secrets come from a file (`--from`) or from you | No values; they are stored in `~/.testmuai/rook/` on your machine |
 | `rook export logs` | You ask for a bug report | Nothing; it writes a bundle of Rook's session logs where you choose |
 | `rook update` | Only with your authorization, when Rook says the installed CLI is too old | Downloads and installs a newer Rook CLI |
@@ -60,7 +63,7 @@ The plugin itself makes no network requests and has no telemetry. Data leaves yo
 | --- | --- | --- |
 | Sign-in and setup | Your sign-in, project and agent choices | TestMu AI's servers |
 | `explore`, `generate` | Your agent's code, its features and the scenarios Rook writes | TestMu AI's Rook service, which uses AI models to plan and judge |
-| `run`, `report --rca` | The scenarios, your agent's replies and actions, and the verdicts and evidence | TestMu AI's Rook service; results are kept in your TestMu AI account |
+| `run`, `runs sync`, `report --rca` | The scenarios, your agent's replies and actions, and the verdicts and evidence | TestMu AI's Rook service; results are kept in your TestMu AI account |
 | `sync` | The project's features, scenarios and profiles (no secret values) | TestMu AI's Rook service |
 | `profile add`, `profile fix`, `profile test`, `run` | The scenario's or test goal's input to your agent | Your agent, at the endpoint or command in its profile |
 | Any Rook command | Rook's operational events (no prompts, no code, no arguments), attributed to your organization | TestMu AI. Turn it off with `ROOK_TELEMETRY=off`, or `"telemetry": false` in `~/.testmuai/rook/config.json` |
