@@ -1,7 +1,0 @@
-# Codex and ChatGPT metadata for the rook skill. It lives only in this Codex
-# copy: scripts/sync-codex-skill.sh keeps agents/ when it refreshes the skill.
-interface:
-  display_name: "Rook"
-  short_description: "Test and red-team an AI agent you own"
-policy:
-  allow_implicit_invocation: true
