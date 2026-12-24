@@ -12,7 +12,7 @@
     },
     {
       "name": "rook-skills",
-      "description": "Skills only: Claude tests the AI agent you build with the Rook CLI, announces credit spend first and asks before steps with real effects. No hooks, no MCP server, no code.",
+      "description": "Skills only: your coding agent tests the AI agent you build with the Rook CLI, announces credit spend first and asks before steps with real effects. No hooks, no MCP server, no code.",
       "category": "testing",
       "source": "./plugins/rook-skills"
     }
