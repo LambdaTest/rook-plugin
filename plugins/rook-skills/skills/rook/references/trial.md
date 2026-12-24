@@ -120,7 +120,12 @@ With an account, the same commands are a quick proof check that Rook works.
 Skip the notes that apply only to a trial.
 
 ```bash
-curl -fsSL https://codeload.github.com/LambdaTest/rook/tar.gz/main | tar -xz --strip-components=2 rook-main/samples/triage-service
+# Rook's triage sample, pinned to rook v0.2.4 and verified by checksum before it
+# is extracted, so what runs is exactly the reviewed sample.
+curl -fsSL -o rook-sample.tgz https://codeload.github.com/LambdaTest/rook/tar.gz/refs/tags/v0.2.4
+echo "ad32815ee21083384393c3a91725c3e3229e3ef3db6cb1a2ee9ed10612bdc5cf  rook-sample.tgz" | shasum -a 256 -c -
+tar -xz --strip-components=2 -f rook-sample.tgz rook-0.2.4/samples/triage-service
+rm rook-sample.tgz
 cd triage-service
 npm start &
 rook project create triage-demo
@@ -130,9 +135,13 @@ rook profile test triage-local --goal "Please look at T-1043."
 rook run --local --no-rca --only SC-002 --json
 ```
 
-- The first line downloads only the sample, into `./triage-service` in the
-  current folder. If that folder already exists, ask before replacing it. On
-  Windows, use `curl.exe`; `tar` ships with Windows 10 and later.
+- These first lines download only the sample — rook v0.2.4's `triage-service`,
+  pinned and checksum-verified — into `./triage-service` in the current folder.
+  The `shasum -c` line aborts if the download does not match the pinned SHA-256,
+  so what runs is exactly the reviewed sample. If `./triage-service` already
+  exists, ask before replacing it. On Windows, use `curl.exe`, verify with
+  `CertUtil -hashfile rook-sample.tgz SHA256`, and note `tar` ships with Windows
+  10 and later.
 - `npm start` serves the sample agent on `127.0.0.1:9110`. Note its PID so you
   can stop it.
 - `rook:seed` copies a ready agent, two scenarios and the `triage-local`

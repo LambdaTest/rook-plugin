@@ -29,15 +29,15 @@ analysis is not a substitute.
 This skill is written for Rook 0.2.0 or newer. Run `rook --version` before any
 other rook command:
 
-- Missing: use the
-  [installation instructions](https://github.com/LambdaTest/rook#install).
+- Missing: stop and tell the person Rook is not installed. Ask them to install it
+  themselves — the plugin README's Requirements section names where to get it —
+  then run `rook --version` again. Do not install it for them.
 - Below 0.2.0 (compare major, minor and patch as numbers): stop. Tell the person
-  this skill needs Rook 0.2.0 or newer, and ask to update with the command that
-  matches how they installed it: `rook update`,
-  `npm install -g @testmuai/rook@latest` or `brew upgrade lambdatest/rook/rook`.
-  Update only with their yes, run `rook --version` again, and continue only on
-  0.2.0 or newer. If they decline, say this skill cannot guide that version, and
-  stop.
+  this skill needs Rook 0.2.0 or newer, and ask them to update Rook themselves,
+  however they installed it (see the plugin README). Update only with their yes,
+  run `rook --version` again, and continue only on 0.2.0 or newer. If they
+  decline, say this skill cannot guide that version, and stop. Do not run the
+  update yourself.
 - A refusal with `remedy: update` means the service no longer accepts this
   version. Take the same step.
 
