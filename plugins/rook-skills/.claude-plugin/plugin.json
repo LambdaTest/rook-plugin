@@ -1,7 +1,7 @@
 {
   "name": "rook-skills",
-  "version": "0.1.6",
-  "description": "Rook by TestMu AI: test, evaluate, red-team or regression-check an AI agent you own with the Rook CLI, and read saved Rook results. Your coding agent runs Rook, announces credit spend first and asks before steps with real effects. Skills only: no hooks, no MCP server, no code.",
+  "version": "0.1.7",
+  "description": "Rook by TestMu AI: your coding agent tests, evaluates, red-teams or regression-checks an AI agent you own with the Rook CLI, and reads saved Rook results. It spends TestMu AI credits (it says so first), calls your real agent, which can change data (it asks first and prefers staging), deletes Rook scenarios when you ask, and can start a one-hour free trial that creates a throwaway TestMu AI account by running a short script it ships. You install Rook yourself. One skill: no hooks, no MCP server.",
   "author": {
     "name": "TestMu AI",
     "url": "https://www.testmuai.com"

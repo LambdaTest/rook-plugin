@@ -107,7 +107,7 @@ Restart Claude Code once so the plugin loads.
 
 ### Skills only (Claude's plugin directory)
 
-`plugins/rook-skills` is the same Rook guidance as one skill, with no pane, hooks or code. It is the edition submitted to Claude's plugin directory, which accepts mods only from Verified organizations, and it works anywhere Claude loads skills. Install it with `/plugin install rook-skills --marketplace LambdaTest/rook-plugin`. Its skill is the same copy as the Codex plugin's, and `scripts/sync-codex-skill.sh` updates both. If you installed the skill with `npx @testmuai/rook-skill`, keep one copy: `npx @testmuai/rook-skill uninstall --agent claude-code` removes the standalone one.
+`plugins/rook-skills` is the same Rook guidance as one skill, with no pane or hooks. It is the edition submitted to Claude's plugin directory, which accepts mods only from Verified organizations, and it works anywhere Claude loads skills. Install it with `/plugin install rook-skills --marketplace LambdaTest/rook-plugin`. Its skill is the same copy as the Codex plugin's, and `scripts/sync-codex-skill.sh` updates both. If you installed the skill with `npx @testmuai/rook-skill`, keep one copy: `npx @testmuai/rook-skill uninstall --agent claude-code` removes the standalone one.
 
 ### From a clone
 
