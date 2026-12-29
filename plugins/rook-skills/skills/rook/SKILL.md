@@ -69,6 +69,7 @@ Use the next command needed by the current state:
 | --- | --- |
 | Sign in | `rook whoami` first. If it says `not signed in`, ask whether the person has a TestMu AI account: with one, they run `rook login`; in CI, export `LT_USERNAME` and `LT_ACCESS_KEY` (no login step) |
 | No account | Only when `rook whoami` says `not signed in` and the person has no account: ask first, then follow the [free trial](references/trial.md) |
+| Proof check | The triage sample, one scenario, as in [free trial](references/trial.md) step 4: the person sets the sample up, then about 30 credits, so announce it first |
 | Select a project | `rook project use <id>` or `rook project create <name>` |
 | Discover agents | `rook explore . --json` |
 | Select an agent | `rook agent use <id>` |

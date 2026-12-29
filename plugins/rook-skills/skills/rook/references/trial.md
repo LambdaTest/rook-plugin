@@ -119,19 +119,23 @@ To check the trial: `POST <host>/api/agentic/trial/status` with
 With an account, the same commands are a quick proof check that Rook works.
 Skip the notes that apply only to a trial.
 
-The person gets the sample and starts it themselves, in their own terminal.
-Do not download, install or start it for them. Give them these steps:
+The person gets the sample, seeds it and starts it themselves. Do not
+download, install or start it for them. Give them these steps, in this order:
 
 1. Get Rook's [`triage-service` sample](https://github.com/LambdaTest/rook/tree/main/samples/triage-service)
-   from the Rook repository on GitHub, and open its folder.
-2. In its folder, run `npm start`. It serves the sample agent on
-   `127.0.0.1:9110`; they stop it with Ctrl-C when the check is done.
-3. In the same folder, run `rook project create triage-demo`, then
-   `npm run rook:seed`.
+   from the Rook repository on GitHub, and open its folder in a terminal.
+2. In that folder, run `rook project create triage-demo`, then
+   `npm run rook:seed`. Seeding doesn't need the sample running.
+3. Still in that folder, run `npm start`. It serves the sample agent on
+   `127.0.0.1:9110` and keeps that terminal busy: leave it open, and stop it
+   with Ctrl-C when the check is done.
 
-When they say it is running, run from that folder:
+Ask for the sample folder's full path. Continue only when they say all three
+steps are done and the sample is serving on `127.0.0.1:9110`. Then run, from
+that folder:
 
 ```bash
+cd <sample folder>
 rook profile approve triage-local
 rook profile test triage-local --goal "Please look at T-1043."
 rook run --local --no-rca --only SC-002 --json
@@ -168,8 +172,8 @@ Report the verdict as [verdicts](verdicts.md) describes. Also give the person:
 - that the work is on this machine only;
 - the claim link and the end time, again.
 
-Then remind the person to stop the sample agent. `rook report <run-id>`
-reads the result again for free.
+Then remind the person to stop the sample agent with Ctrl-C. `rook report
+<run-id>` reads the result again for free.
 
 ## 6. When the trial ends or is claimed
 

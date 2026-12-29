@@ -12,7 +12,7 @@
     },
     {
       "name": "rook-skills",
-      "description": "One skill: your coding agent tests the AI agent you build with the Rook CLI. It spends TestMu AI credits (announced first), calls your real agent (asks before real effects), deletes scenarios when asked and can start a free trial. No hooks, no MCP server.",
+      "description": "One skill: your coding agent tests the AI agent you build with the Rook CLI and scans its agent files for security problems. It spends TestMu AI credits (announced first), calls your real agent (asks before real effects), deletes scenarios when asked and can start a free trial. No hooks, no MCP server.",
       "category": "testing",
       "source": "./plugins/rook-skills"
     }

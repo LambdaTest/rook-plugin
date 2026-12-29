@@ -1,12 +1,13 @@
 # Rook skills
 
-Test the AI agent you are building with [Rook](https://github.com/LambdaTest/rook), TestMu AI's agent-assurance CLI. Ask Claude to explore your agent, generate scenarios, run them against the real agent and read back **Pass**, **Fail** and **Unable to Verify** verdicts with the evidence, or to explain saved Rook results.
+Test the AI agent you are building with [Rook](https://github.com/LambdaTest/rook), TestMu AI's agent-assurance CLI. Ask Claude to explore your agent, generate scenarios, run them against the real agent and read back **Pass**, **Fail** and **Unable to Verify** verdicts with the evidence, to scan the project's agent files for security problems, or to explain saved Rook results.
 
 This is the skills-only edition of the rook plugin: one skill, with no hooks and no MCP server, and it changes no settings or permissions.
 
 What it can do, each only when you ask for it:
 
-- **Spends TestMu AI credits** on `explore`, `generate`, `run`, `profile add` and `fix`, `ask` and paid root-cause analysis. Claude says so before each one.
+- **Spends TestMu AI credits** on `explore`, `generate` (including `generate --from-scan`), `run`, `profile add` and `fix`, `ask` and paid root-cause analysis. Claude says so before each one.
+- **Scans the project's agent files** with `rook scan`: agent settings, MCP server definitions, hooks, skills, instruction files and agent code. The scan runs none of that code and uses no credits. With your yes, `--lookups` asks public package and advisory services about the packages the project names, and `--verify-secrets` lets a scanner you choose test keys with their issuers.
 - **Calls your real agent** during `profile add`, `fix`, `test` and `run`. If your agent writes, sends or deletes, those effects are real and Rook cannot undo them; Claude asks first and prefers a staging target.
 - **Changes Rook's project data**: writes scenarios, profiles and runs under `.testmuai/rook/`, sends them to your TestMu AI account, and permanently deletes scenarios with `rook scenarios delete` when you ask.
 - **Starts a one-hour free trial** if you have no account and say yes: Claude saves a short Node script from the skill and runs it, which creates a throwaway TestMu AI account.
@@ -20,6 +21,7 @@ It never buys a plan or credits, and never installs, updates or adds anything fo
 | "Red-team the refund agent" | Claude generates and runs adversarial scenarios |
 | "Explain these rook results" | Claude reads saved results under `.testmuai/rook/` and reports them, without starting a new run or spending credits |
 | "Add rook to CI" | Claude writes a pipeline that gates on Rook's verdicts |
+| "Scan this agent for security problems" | Claude runs `rook scan` (Rook 0.3.0 or newer), reports the findings and, if you want, writes and runs an attack for each one |
 
 The skill acts only when you ask to test, evaluate or red-team an AI agent, or about Rook results.
 
@@ -59,6 +61,8 @@ Claude runs these through its own Bash tool, so Claude Code asks for your permis
 | `rook profile approve` | Before a profile's hook scripts first run on this machine, or after they change; only with your yes | Nothing; the approval is stored in `~/.testmuai/rook/` |
 | `rook sync`, `rook run`, `rook report --rca` | You ask to run scenarios or explain failures, after a credit notice | Scenarios, your agent's replies and the evidence, to TestMu AI's Rook service; a run also calls your real agent |
 | `rook runs sync` | A finished run still has verdicts that were saved but not sent | Those verdicts and their evidence, to TestMu AI's Rook service |
+| `rook scan`, `rook scan --lookups`, `rook scan --verify-secrets` | You ask to check the project's files for security problems. `--lookups` and `--verify-secrets` only with your yes | Nothing for a plain scan except the sign-in check; findings are saved in `.testmuai/rook/`. `--lookups`: the names of the project's public packages, to public package and advisory services (never packages from a private registry). `--verify-secrets`: the keys found, to their issuers, through the scanner you chose |
+| `rook generate --from-scan` | You ask to test the scan's findings, after a credit notice | The findings, to TestMu AI's Rook service, which writes an attack for each; the attacks reach your real agent when they run |
 | `rook scenarios exclude`, `include` or `delete` | You ask to curate scenarios. `delete` is permanent | Nothing until the next `sync` |
 | `rook migrate --json` | Rook stops on scenario files in the old format. This is a free preview; you run `rook migrate` in your own terminal to convert them. `rook migrate --recheck` runs only when you ask, after a credit notice | Nothing; the conversion happens on your machine. `--recheck` sends the converted scenarios to TestMu AI's Rook service for a check |
 | `rook mcp list`, `get`, `enable`, `disable`, `approve` | Your agent's tools come from an MCP server. You add servers yourself with `rook mcp add`; Claude never adds one or suggests an address | Nothing; `approve` lets Rook start a server found in your repository when a scenario needs it |
@@ -79,7 +83,9 @@ The plugin itself makes no network requests and has no telemetry. Data leaves yo
 | A free trial, only with your yes | A hashed id of this computer (SHA-256 of its platform, hostname and username, never the raw values), the answer to a proof-of-work challenge and the client name `ai-agent`; then the trial token, at sign-in | TestMu AI's trial service, then its Rook service |
 | `explore`, `generate` | Your agent's code, its features and the scenarios Rook writes | TestMu AI's Rook service, which uses AI models to plan and judge |
 | `run`, `runs sync`, `report --rca` | The scenarios, your agent's replies and actions, and the verdicts and evidence | TestMu AI's Rook service; results are kept in your TestMu AI account |
-| `sync` | The project's features, scenarios and profiles (no secret values) | TestMu AI's Rook service |
+| `sync` | The project's features, scenarios and profiles (no secret values), and saved scans with keys masked | TestMu AI's Rook service; scans show on the web app's Security page |
+| `scan --lookups`, only with your yes | The names of the project's public packages | Public package and advisory services |
+| `scan --verify-secrets`, only with your yes | The keys the scan found | Their issuers, through the scanner you chose |
 | `profile add`, `profile fix`, `profile test`, `run` | The scenario's or test goal's input to your agent | Your agent, at the endpoint or command in its profile |
 | Any Rook command | Rook's operational events (no prompts, no code, no arguments), attributed to your organization | TestMu AI. Turn it off with `ROOK_TELEMETRY=off`, or `"telemetry": false` in `~/.testmuai/rook/config.json` |
 | Any Rook command except `rook update` | A background check for a newer Rook version, about once a day | The npm registry (`registry.npmjs.org`) |
