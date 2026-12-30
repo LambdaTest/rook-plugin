@@ -1,6 +1,6 @@
 {
   "name": "rook",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Rook by TestMu AI for Codex: test, evaluate, red-team or regression-check an AI agent you own with the Rook CLI, and interpret saved Rook results.",
   "author": {
     "name": "TestMu AI (formerly LambdaTest)",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Rook by TestMu AI",
     "shortDescription": "Test and red-team AI agents",
-    "longDescription": "Use Rook by TestMu AI to test, evaluate, red-team or regression-check an AI agent you own. Codex drives the Rook CLI: it discovers the agents in your repository, generates scenarios, runs them against the real agent and reads back verdicts with the evidence. It can also explain saved Rook results. Requires the Rook CLI and a TestMu AI account. Live runs can reach the agent's real actions, so Codex gets your authorization before steps with real effects.",
+    "longDescription": "Codex runs Rook CLI against the AI agent in your repository. It finds the agent, writes functional and adversarial scenarios, runs them and reads back each verdict with its evidence. It can also explain saved Rook results. You need Rook CLI and a TestMu AI account. Live runs trigger the agent's real actions, so Codex asks you first.",
     "developerName": "TestMu AI",
     "category": "Developer Tools",
     "capabilities": ["Read", "Write"],
